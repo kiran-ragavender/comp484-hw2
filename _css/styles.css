@@ -127,3 +127,25 @@ aside h3 {
 aside a {
 	color: #f3d3a8;
 }
+.report-figure img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid #ccc;
+}
+.report-table {
+	border-collapse: collapse;
+	width: 100%;
+	margin-bottom: 1.5em;
+}
+.report-table th, .report-table td {
+	border: 1px solid #ccc;
+	text-align: left;
+	vertical-align: top;
+}
+.report-table thead th {
+	background: rgb(83, 104, 138);
+	color: white;
+}
+.toc ol {
+	margin-top: .5em;
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HW2 Report: Structuring Page Content</title>
+<link href="_css/styles.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<header role="banner">
+  <h1>Comp 484</h1>
+  <h2>HW2 Report</h2>
+  <nav role="navigation">
+    <ul>
+      <li><a href="index.html" title="Introduction to HTML">Introduction to HTML</a></li>
+      <li><a href="syntax.html" title="HTML syntax">HTML syntax</a></li>
+      <li><a href="structure.html" title="Structuring pages">Structuring pages</a></li>
+      <li><a href="links.html" title="Creating links">Creating links</a></li>
+      <li><a href="reference.html" title="HTML Reference">HTML reference</a></li>
+      <li><a href="next.html" title="Next steps">Next steps</a></li>
+      <li><a href="report.html" title="HW2 structuring report">HW2 report</a></li>
+    </ul>
+  </nav>
+</header>
+<main role="main">
+  <article>
+    <header>
+      <h3>Structuring Page Content: Report</h3>
+      <p>For this homework I studied how <a href="structure.html">structure.html</a> is organized, worked out a structuring strategy from it, and then used that strategy on every other page of the site so they all share the same semantic structure and ARIA roles. This report covers each step of the lab instructions.</p>
+      <nav class="toc" aria-label="Report contents">
+        <ol>
+          <li><a href="#outline">Document outline of structure.html</a></li>
+          <li><a href="#structural">Structural tags: aside, article, nav, section</a></li>
+          <li><a href="#semantic">Semantic tags: header, footer, main</a></li>
+          <li><a href="#diagram">Tag diagram</a></li>
+          <li><a href="#generated-outline">Generated document outline</a></li>
+          <li><a href="#pages">Structuring the remaining pages</a></li>
+          <li><a href="#aria">ARIA roles</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section id="outline">
+      <h3>1. Document outline of structure.html</h3>
+      <p>This outline shows <a href="structure.html">structure.html</a> in source order. It lists each sectioning element and the heading that names it.</p>
+<pre><code>&lt;header role="banner"&gt;
+  h1  Comp 484
+  h2  Structuring Pages
+  &lt;nav role="navigation"&gt;        (site links)
+&lt;main role="main"&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      h3  Conveying meaning through structure
+    &lt;section&gt;
+      h3  Sectioning elements
+    &lt;section&gt;
+      h3  Document outlines
+      &lt;aside role="complementary"&gt;
+        h4  W3C Warning
+    &lt;section&gt;
+      h3  WAI-ARIA Roles
+&lt;footer role="contentinfo"&gt;      (CSUN address)</code></pre>
+      <p>The headings follow a clear order. The <b>h1</b> is the site name and the <b>h2</b> is the page title. Each <b>h3</b> starts a topic, and the one <b>h4</b> is a subsection inside a topic.</p>
+    </section>
+
+    <section id="structural">
+      <h3>2. How the structural tags are used</h3>
+      <dl>
+        <dt>&lt;nav&gt;</dt>
+        <dd>Holds the list of links to the six pages. It sits inside the page's banner header because navigation is part of the site's layout, not the lesson content.</dd>
+        <dt>&lt;article&gt;</dt>
+        <dd>Holds the page's lesson content. It makes sense on its own and could be republished somewhere else, so it's an article and not a plain <b>div</b>.</dd>
+        <dt>&lt;section&gt;</dt>
+        <dd>Splits the article into topics: "Sectioning elements", "Document outlines" and "WAI-ARIA Roles". Each section starts with its own <b>h3</b>, and that heading gives the section its entry in the outline.</dd>
+        <dt>&lt;aside&gt;</dt>
+        <dd>Holds the "W3C Warning" callout inside the "Document outlines" section. The warning relates to the section but isn't part of its main explanation, so it's set apart as complementary content.</dd>
+      </dl>
+    </section>
+
+    <section id="semantic">
+      <h3>3. How header, footer and main are used</h3>
+      <dl>
+        <dt>&lt;header&gt;</dt>
+        <dd>Used twice, for two different jobs. The top-level header is the site banner, with the site name, page title and navigation. A second header inside the article holds the article's intro heading and opening paragraph. Only the top-level one gets <code>role="banner"</code>.</dd>
+        <dt>&lt;main&gt;</dt>
+        <dd>Wraps the content that's unique to this page. Each page has exactly one, which lets assistive technology skip straight past the banner and navigation.</dd>
+        <dt>&lt;footer&gt;</dt>
+        <dd>Holds the CSUN link and address at the bottom of the page. It's information about the site rather than page content, which is what the <code>contentinfo</code> role means.</dd>
+      </dl>
+    </section>
+
+    <section id="diagram">
+      <h3>4. Tag diagram</h3>
+      <p>This diagram shows how the tags nest on every page of this site. Each landmark box is labeled with its ARIA role.</p>
+      <figure class="report-figure">
+        <a href="images/tag-structure-diagram.png" title="Open full-size diagram"><img src="images/tag-structure-diagram.png" alt="Box diagram: body contains a banner header with h1, h2 and nav; a main element with an article that holds an intro header, sections with h3 headings, nested sections with h4 headings, and asides; and a contentinfo footer." width="1060" height="800"></a>
+        <figcaption>Semantic tag structure shared by all pages (images/tag-structure-diagram.png)</figcaption>
+      </figure>
+    </section>
+
+    <section id="generated-outline">
+      <h3>5. Generated document outline</h3>
+      <p>I generated this outline from the finished HTML of every page. It lists each sectioning element and heading in source order, so it's an easy way to check that all the pages share one logical structure.</p>
+      <figure class="report-figure">
+        <a href="images/document-outline.png" title="Open full-size outline"><img src="images/document-outline.png" alt="Document outline for index, syntax, structure, links, reference and next pages, each showing banner header, nav, main, article, sections with h3 and h4 headings, and footer." width="1410" height="920"></a>
+        <figcaption>Document outline of all six pages (images/document-outline.png)</figcaption>
+      </figure>
+    </section>
+
+    <section id="pages">
+      <h3>6. Structuring the remaining pages</h3>
+      <p>Every page uses the same layout as structure.html. A banner <b>header</b> holds the <b>h1</b>, <b>h2</b> and <b>nav</b>, then comes <b>main</b> with an <b>article</b> inside, and a <b>footer</b> at the bottom. Inside the article, the intro paragraph goes in a <b>header</b>, each <b>h3</b> starts a <b>section</b>, and each <b>h4</b> starts a nested <b>section</b>.</p>
+      <table class="report-table">
+        <caption>Changes made to each page</caption>
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">Structure added</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="index.html">index.html</a></th><td>Sections for "History" and "HTML timeline". The two images are now <b>figure</b> + <b>figcaption</b>, and the W3C logo loads from the images folder. Timeline years use <b>time</b> with a <code>datetime</code> attribute.</td></tr>
+          <tr><th scope="row"><a href="syntax.html">syntax.html</a></th><td>Seven topic sections. "DOCTYPES" has a nested section for each doctype, and "Commenting code" has one for its syntax example.</td></tr>
+          <tr><th scope="row"><a href="links.html">links.html</a></th><td>Sections for link syntax, link types and fragment identifiers. "Link types" has nested sections for absolute, document-relative and site-root-relative links.</td></tr>
+          <tr><th scope="row"><a href="reference.html">reference.html</a></th><td>The "HTML Terms" definition list and the named character entities table each get their own section. The <code>#named</code> fragment link still works.</td></tr>
+          <tr><th scope="row"><a href="next.html">next.html</a></th><td>A section for "Learning Web Design". "Web Design Resources" is an <b>aside</b> because it's a list of related links that supports the page.</td></tr>
+          <tr><th scope="row"><a href="structure.html">structure.html</a></th><td>Left as the model page.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="aria">
+      <h3>7. ARIA roles</h3>
+      <p>I added the same roles to every page wherever an element marks a landmark region.</p>
+      <table class="report-table">
+        <thead>
+          <tr><th scope="col">Element</th><th scope="col">Role</th><th scope="col">Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>top-level <b>header</b></td><td><code>banner</code></td><td>The site masthead</td></tr>
+          <tr><td><b>nav</b></td><td><code>navigation</code></td><td>The main set of links between the pages</td></tr>
+          <tr><td><b>main</b></td><td><code>main</code></td><td>The page's main content</td></tr>
+          <tr><td><b>aside</b></td><td><code>complementary</code></td><td>Related content that supports the main content</td></tr>
+          <tr><td><b>footer</b></td><td><code>contentinfo</code></td><td>Information about the site (the CSUN address)</td></tr>
+        </tbody>
+      </table>
+      <aside role="complementary">
+        <h4>Validation</h4>
+        <p>All pages pass the <a href="https://validator.w3.org/nu/" title="W3C Nu HTML Checker">W3C Nu HTML Checker</a> with no errors. Its only notes say that the ARIA roles are already implied by the HTML5 elements. They're kept because this lab asks for them, and they help older assistive technology.</p>
+      </aside>
+    </section>
+  </article>
+</main>
+<footer role="contentinfo">
+  <p><a href="http://www.csun.edu" title="csun.edu" target="_blank">CSUN</a> 18111 Nordhoff St Northridge, CA 91330</p>
+</footer>
+</body>
+</html>
