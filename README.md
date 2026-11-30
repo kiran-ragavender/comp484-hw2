@@ -1,10 +1,22 @@
-# COMP 484 – HW2: Structuring Page Content
+# BodyWeight Lab – COMP 484 HW2: Structuring Page Content
 
 **Live site (GitHub Pages):** https://kiran-ragavender.github.io/comp484-hw2/
 
-- Custom visual design (my own `_css/styles.css`, replacing the template's look).
-- Pages rebuilt from the fresh course template, with a consistent semantic structure (`header`, `nav`, `main`, `article`, `section`, `aside`, `figure`, `footer`) and ARIA landmark roles.
-- **HW2 report:** https://kiran-ragavender.github.io/comp484-hw2/report.html
-- Structuring strategy and document outline: [structuring_strategy.md](structuring_strategy.md)
+**HW2 report:** https://kiran-ragavender.github.io/comp484-hw2/report.html
+
+An original calisthenics website with its own design and content. It's built to practice semantic HTML structure and ARIA roles.
+
+## Pages
+- `index.html`: Home (what calisthenics is, benefits, history)
+- `fundamentals.html`: Fundamentals (the model page the structure is based on)
+- `exercises.html`: Push, pull, legs and core exercises
+- `workouts.html`: Beginner, intermediate and advanced routines
+- `glossary.html`: Terms and skill progressions
+- `resources.html`: FAQ and further reading
+- `report.html`: HW2 report (strategy, outline, tag usage, diagram, ARIA roles)
+
+## HW2 requirements
+- Consistent semantic structure on every page: `header`, `nav`, `main`, `article`, `section`, `aside`, `figure`, `footer`
+- ARIA roles: `banner`, `navigation`, `main`, `complementary`, `contentinfo`, plus `aria-current` and `aria-label`
 - Tag diagram: [images/tag-structure-diagram.png](images/tag-structure-diagram.png)
 - Document outline screenshot: [images/document-outline.png](images/document-outline.png)
