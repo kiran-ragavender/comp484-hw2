@@ -112,3 +112,18 @@ blockquote {
 	float: left;
 	margin-right: 10px;
 }
+figure {
+	margin: 0 0 1em;
+}
+figcaption {
+	font-size: .8em;
+	font-style: italic;
+	text-align: center;
+	color: rgb(107, 107, 132);
+}
+aside h3 {
+	color: white;
+}
+aside a {
+	color: #f3d3a8;
+}

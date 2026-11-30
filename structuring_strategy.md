@@ -1,90 +1,62 @@
-# HW2 – Semantic Structuring Strategy
+# HW2 – Structuring Strategy
 
 ## 1. Document outline of `structure.html`
 
 ```
-1. Comp 484                                   <h1>  (in <header role="banner">)
-   1.1 Structuring Pages                      <h2>  (in <header role="banner">)
-2. <article> (page content)
-   2.1 Conveying meaning through structure     <h3>  (article > header)
-   2.2 Sectioning elements                     <h3>  (section)
-   2.3 Document outlines                       <h3>  (section)
-        2.3.1 W3C Warning                      <h4>  (aside role="complementary")
-   2.4 WAI-ARIA Roles                          <h3>  (section)
-3. <footer role="contentinfo">
-   3.1 CSUN contact info
+<header role="banner">
+  h1  Comp 484
+  h2  Structuring Pages
+  <nav role="navigation">           site links
+<main role="main">
+  <article>
+    <header>
+      h3  Conveying meaning through structure
+    <section>
+      h3  Sectioning elements
+    <section>
+      h3  Document outlines
+      <aside role="complementary">
+        h4  W3C Warning
+    <section>
+      h3  WAI-ARIA Roles
+<footer role="contentinfo">         CSUN address
 ```
 
-See `images/document-outline.svg` for the diagram version of this outline, and
-`images/tag-structure-diagram.svg` for a box diagram of how the tags nest.
+Screenshot of the outline for every page: `images/document-outline.png`.
 
-## 2. How the structural/sectioning tags are used
+## 2. How the structural tags are used in `structure.html`
 
-- **`<header role="banner">`** – wraps the site banner: the `h1` site title
-  ("Comp 484"), the `h2` page title, and the primary `<nav>`. It appears once
-  per page, directly inside `<body>`.
-- **`<nav role="navigation">`** – wraps the single `<ul>` of page links shared
-  by every page. It lives inside the banner `<header>` since it's part of the
-  site chrome, not the page content.
-- **`<main role="main">`** – wraps the one block of content that is unique to
-  each page. There is exactly one `<main>` per page.
-- **`<article>`** – wraps the page's self-contained body copy. Every page
-  content is technically re-usable/syndicatable on its own (it doesn't depend
-  on the rest of the page to make sense), so `article` is appropriate rather
-  than a plain `section`.
-- **`<header>` (nested, no role)** – used a second time *inside* `article` to
-  group the article's own lead-in heading/paragraph, separate from the page
-  banner header. Nested headers don't get `role="banner"` — only the one
-  banner header for the whole document gets that role.
-- **`<section>`** – used to break the article into thematic chunks (e.g.
-  "Sectioning elements", "Document outlines", "WAI-ARIA Roles" on
-  `structure.html`; "History", "HTML timeline" on `index.html`). Each section
-  starts with its own heading, which is what promotes it to a new outline
-  node.
-- **`<aside role="complementary">`** – used for content that is related to,
-  but not part of, the main flow of a section — the "W3C Warning" callout in
-  `structure.html` and the "Web Design Resources" list in `next.html`. Both
-  are supplementary rather than essential to reading the surrounding text.
-- **`<footer role="contentinfo">`** – wraps the site-wide contact info at the
-  bottom of every page.
+- **`header role="banner"`**: the site masthead at the top of `body`. It holds the site name (`h1`), the page title (`h2`) and the main navigation.
+- **`nav role="navigation"`**: the list of links to the six pages. It sits inside the banner because it's part of the site's chrome.
+- **`main role="main"`**: the content that's unique to this page. There's only one per page.
+- **`article`**: holds the page's actual lesson content. It makes sense on its own, so it's an article and not just a `div`.
+- **`header` (inside `article`)**: the article's intro, with its first heading and lead paragraph. It doesn't get the banner role because only the page-level header is the banner.
+- **`section`**: one per topic. Each starts with an `h3`, which is what creates a new entry in the outline.
+- **`aside role="complementary"`**: the "W3C Warning" callout. It's related to the "Document outlines" section but not part of its main text.
+- **`footer role="contentinfo"`**: the CSUN link and address at the bottom of the page.
 
-## 3. Strategy applied consistently across the site
+## 3. Strategy applied to every page
 
-Every page (`index.html`, `syntax.html`, `structure.html`, `links.html`,
-`reference.html`, `next.html`) follows the same skeleton so the site has one
-predictable structure:
+The tag diagram is in `images/tag-structure-diagram.png`.
 
-```html
-<body>
-  <header role="banner">
-    <h1>Comp 484</h1>
-    <h2>Page title</h2>
-    <nav role="navigation"><ul>...</ul></nav>
-  </header>
-  <main role="main">
-    <article>
-      <header><!-- intro --></header>
-      <section><!-- topic 1 --></section>
-      <section><!-- topic 2 --></section>
-      <!-- optional <aside role="complementary"> for supplementary content -->
-    </article>
-  </main>
-  <footer role="contentinfo">...</footer>
-</body>
-```
+| Page | Structure added |
+|------|-----------------|
+| all pages | `header role="banner"` wraps `h1` and `h2`; `nav role="navigation"` wraps the link list; `main role="main"` > `article`; `footer role="contentinfo"` wraps the CSUN line |
+| all pages | The intro paragraph goes in the article's `header`. Each `h3` starts a `section`. Each `h4` starts a nested `section`. |
+| index.html | The two images are now `figure` + `figcaption`. The W3C logo now loads from `images/W3C_Icon.png` instead of an outside CDN. Timeline years are wrapped in `time datetime="…"`. |
+| syntax.html | "DOCTYPES" has nested sections for each doctype (`h4`), and "Commenting code" has one for "Comment syntax". |
+| links.html | "Link types" has nested sections for absolute, document-relative and site-root-relative links. |
+| reference.html | "HTML Terms" (`dl`) and the named character entities table each get their own section. The `#named` fragment still works. |
+| next.html | "Web Design Resources" is an `aside role="complementary"` because it's a list of related links, not part of the main lesson. |
 
-## 4. ARIA roles applied
+## 4. ARIA roles
 
-| Element              | Role                | Why |
-|----------------------|---------------------|-----|
-| outer `<header>`     | `banner`            | Identifies the site-wide masthead region |
-| `<nav>`               | `navigation`        | Identifies the primary site navigation landmark |
-| `<main>`              | `main`              | Identifies the page's main content landmark |
-| outer `<footer>`     | `contentinfo`       | Identifies the site-wide footer/contact landmark |
-| `<aside>`             | `complementary`     | Identifies supplementary content related to the main content |
+| Element | Role | Why |
+|---------|------|-----|
+| top-level `header` | `banner` | The site masthead |
+| `nav` | `navigation` | The main site navigation |
+| `main` | `main` | The page's main content |
+| `aside` | `complementary` | Related content that supports the main content |
+| `footer` | `contentinfo` | Information about the site, here the CSUN address |
 
-Nested `<header>`/`<section>`/`<article>` elements that are *not* top-level
-landmarks are left without a role, since HTML5's implicit ARIA mapping
-already gives sectioning content the correct semantics once it's nested
-inside a landmark, and adding redundant roles would just add noise for
-assistive technology.
+All pages pass the W3C Nu validator with no errors.
