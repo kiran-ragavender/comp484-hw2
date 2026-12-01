@@ -1,23 +1,15 @@
-# BodyWeight Lab – COMP 484 HW2: Structuring Page Content
+# COMP 484 – HW2: Structuring Page Content
 
 **Live site (GitHub Pages):** https://kiran-ragavender.github.io/comp484-hw2/
 
 **HW2 report:** https://kiran-ragavender.github.io/comp484-hw2/report.html
 
-An original website about calisthenics, with its own design and content, created to demonstrate semantic HTML structure and ARIA roles.
+The pages of the course site were restructured with a consistent semantic structure and ARIA roles, following the strategy of `structure.html`. The site uses a custom stylesheet.
 
-## Pages
-- `index.html`: Home (what calisthenics is, benefits, history)
-- `fundamentals.html`: Fundamentals (the model page the structure is based on)
-- `exercises.html`: Push, pull, legs and core exercises
-- `workouts.html`: Beginner, intermediate and advanced routines
-- `glossary.html`: Terms and skill progressions
-- `resources.html`: FAQ and further reading
-- `report.html`: HW2 report (strategy, outline, tag usage, diagram, ARIA roles)
-
-## HW2 requirements
-- Consistent semantic structure on every page: `header`, `nav`, `main`, `article`, `section`, `aside`, `figure`, `footer`, `address`
-- ARIA roles: `banner`, `navigation`, `main`, `complementary`, `contentinfo`, plus `aria-current` and `aria-label`
-- Tag diagram: [images/tag-structure-diagram.png](images/tag-structure-diagram.png)
-- Document outline screenshot (W3C Nu HTML Checker, outline option): [images/document-outline.png](images/document-outline.png)
-- Outline of all pages: [images/site-outline-all-pages.png](images/site-outline-all-pages.png)
+## Contents
+- **Report** (`report.html`): the document outline of `structure.html`, the use of structural and semantic elements, the tag diagram, the generated outline, the changes made to each page, and the ARIA roles.
+- **Elements used:** `header`, `nav`, `main`, `article`, `section`, `aside`, `footer`, `figure`, `figcaption`, `time`, `address`
+- **ARIA roles:** `banner`, `navigation`, `main`, `complementary`, `contentinfo`
+- **Tag diagram:** [images/tag-structure-diagram.png](images/tag-structure-diagram.png)
+- **Document outline** (W3C Nu HTML Checker, outline option): [images/document-outline.png](images/document-outline.png)
+- **Outline of all pages:** [images/site-outline-all-pages.png](images/site-outline-all-pages.png)
