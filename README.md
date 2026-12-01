@@ -4,7 +4,7 @@
 
 **HW2 report:** https://kiran-ragavender.github.io/comp484-hw2/report.html
 
-An original calisthenics website with its own design and content. It's built to practice semantic HTML structure and ARIA roles.
+An original website about calisthenics, with its own design and content, created to demonstrate semantic HTML structure and ARIA roles.
 
 ## Pages
 - `index.html`: Home (what calisthenics is, benefits, history)
