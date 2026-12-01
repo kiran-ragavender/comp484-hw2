@@ -441,3 +441,20 @@ body > footer a { color: var(--lime); }
 	article > section, article > aside { padding: 1.2rem; }
 	.toc ol { columns: 1; }
 }
+
+/* ---------- Formal typography ----------
+   Headings in normal case with standard spacing for a more professional look. */
+h3, h4, dt, caption, .hero h3 {
+	text-transform: none;
+	letter-spacing: normal;
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+h3 { font-size: 1.5rem; font-weight: 600; }
+.hero h3 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; }
+h4 { font-size: 1.08rem; font-weight: 600; }
+dt { font-size: 1.05rem; font-weight: 600; }
+h3::after { display: none; }
+article > section > h3 {
+	padding-bottom: .5rem;
+	border-bottom: 1px solid var(--line);
+}
