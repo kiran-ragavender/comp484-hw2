@@ -16,7 +16,8 @@ An original calisthenics website with its own design and content. It's built to 
 - `report.html`: HW2 report (strategy, outline, tag usage, diagram, ARIA roles)
 
 ## HW2 requirements
-- Consistent semantic structure on every page: `header`, `nav`, `main`, `article`, `section`, `aside`, `figure`, `footer`
+- Consistent semantic structure on every page: `header`, `nav`, `main`, `article`, `section`, `aside`, `figure`, `footer`, `address`
 - ARIA roles: `banner`, `navigation`, `main`, `complementary`, `contentinfo`, plus `aria-current` and `aria-label`
 - Tag diagram: [images/tag-structure-diagram.png](images/tag-structure-diagram.png)
-- Document outline screenshot: [images/document-outline.png](images/document-outline.png)
+- Document outline screenshot (W3C Nu HTML Checker, outline option): [images/document-outline.png](images/document-outline.png)
+- Outline of all pages: [images/site-outline-all-pages.png](images/site-outline-all-pages.png)
