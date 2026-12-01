@@ -458,3 +458,7 @@ article > section > h3 {
 	padding-bottom: .5rem;
 	border-bottom: 1px solid var(--line);
 }
+
+body > footer address {
+	font-style: normal;
+}
